@@ -11,8 +11,9 @@ we had them in the 90s"). When making changes:
 
 - Use static HTML and CSS only. Don't add a build step, a package manager, a JavaScript
   framework, a static-site generator config, analytics or tracking.
-- Don't add new dependencies or CDN includes to the main pages. Bootstrap 3.2.0 is
-  vendored locally in `css/bootstrap.min.css`.
+- Don't add dependencies, CSS frameworks or CDN includes to the main pages. All styling
+  lives in `css/main.css`. Bootstrap was removed in favour of a few lines of plain CSS;
+  don't bring it or a similar framework back.
 - Write short, factual, first-person content in English. Don't add marketing language or
   extra sections unless asked.
 - Make the smallest change that does the job. Don't redesign, reformat or "modernize"
@@ -23,9 +24,8 @@ we had them in the 90s"). When making changes:
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Main page: intro, profile links, photo, "About me" bio. Most edits happen here. |
-| `legalnotice.html` | "About this Website": address, e-mail, disclaimer, acknowledgements (Glyphicons, Bootstrap). |
-| `css/bootstrap.min.css` | Vendored, customized Bootstrap 3.2.0 (grid and basics). Don't edit it. |
-| `css/main.css` | Site styles: photo, sticky dark footer, contact icons. This is the stylesheet the pages load. |
+| `legalnotice.html` | "About this Website": address, e-mail, disclaimer, acknowledgements (Glyphicons). |
+| `css/main.css` | The only stylesheet: base typography, layout, photo, dark footer, contact icons. |
 | `images/` | Profile photo (`photo.jpg` 255px, `photo-small.jpg` 124px), footer logo, 24px contact icons, favicon. |
 | `talks/2015-monolith-vs-soa/` | Old conference talk: a remark.js slideshow (`index.html` loads `index.md` from a CDN script). The site doesn't link to it, but its URL is kept live. |
 | `CNAME` | Custom domain for GitHub Pages. Don't change it. |
@@ -39,8 +39,11 @@ we had them in the 90s"). When making changes:
 - **Shared markup is duplicated.** `index.html` and `legalnotice.html` have the same
   `<head>` (except `<title>`) and the same `<footer>`. If you change one, change the other
   to match. There are no includes or templates.
-- **Grid:** Bootstrap 3 classes (`container`, `row`, `col-xs-*`, `col-md-*`,
-  `hidden-xs`, `visible-*`). Stick to Bootstrap 3 syntax, not 4 or 5.
+- **Layout** is a tiny flexbox grid in `main.css`. `.container` is centered and fixed at
+  750/970/1170px from the 768/992/1200px breakpoints. Each `.row` holds columns that are
+  full width by default; `.half` and `.quarter` apply from 768px, `.main` (2/3) and
+  `.side` (1/3) from 992px. `.wide-only` hides an element below 768px, `.narrow-only`
+  from 768px. Extend these few classes rather than adding a grid system.
 - **Photo and icons** are CSS background images on empty elements (`.photo`,
   `.footer-logo`, `.button-icon-*`), not `<img src>`. The photo switches between the two
   sizes at a 768px breakpoint in `main.css`.
@@ -80,7 +83,7 @@ and photo size change at that breakpoint.
 
 ## Things not to do
 
-- Don't edit `keybase.txt`, `CNAME` or `css/bootstrap.min.css`.
+- Don't edit `keybase.txt` or `CNAME`.
 - Don't delete the `talks/` directory. External links may point to it.
 - Don't add personal details beyond what's already published (city-level address,
   obfuscated e-mail) without being told to.

@@ -1,32 +1,130 @@
+/* Base */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 html, body {
     height: 100%;
-    vertical-align: baseline;
     font-size: 18px;
 }
 
 body {
+    margin: 0;
     overflow-y: scroll;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    line-height: 1.42857143;
+    color: #111;
+    background-color: #fff;
 }
 
-@media (min-width:768px) {
+h2, h3 {
+    margin: 20px 0 10px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 30px;
+}
+
+h3 {
+    font-size: 24px;
+}
+
+p, ul {
+    margin: 0 0 10px;
+}
+
+address {
+    margin: 0 0 20px;
+    font-style: normal;
+}
+
+small {
+    font-size: 85%;
+}
+
+img {
+    vertical-align: middle;
+}
+
+a {
+    color: #fa2;
+    text-decoration: none;
+}
+
+a:hover, a:focus {
+    text-decoration: underline;
+}
+
+/* Layout: centered container, rows of columns that stack on narrow screens */
+
+.container {
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+}
+
+.row > * {
+    width: 100%;
+    padding: 0 15px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .container { width: 750px; }
+    .row > .half { width: 50%; }
+    .row > .quarter { width: 25%; }
+    .narrow-only { display: none; }
+}
+
+@media (max-width: 767px) {
+    .wide-only { display: none; }
+}
+
+@media (min-width: 992px) {
+    .container { width: 970px; }
+    .row > .main { width: 66.66666667%; }
+    .row > .side { width: 33.33333333%; }
+}
+
+@media (min-width: 1200px) {
+    .container { width: 1170px; }
+}
+
+/* Photo */
+
+@media (min-width: 768px) {
     .photo {
         margin: 20px;
         width: 255px;
         height: 255px;
-        background: url("../images/photo.jpg") no-repeat scroll 0 0 transparent;
+        background: url("../images/photo.jpg") no-repeat 0 0;
     }
 }
-@media (max-width:768px) {
+
+@media (max-width: 768px) {
     .photo {
         margin: 10px;
         width: 124px;
         height: 124px;
-        background: url("../images/photo-small.jpg") no-repeat scroll 0 0 transparent;
+        background: url("../images/photo-small.jpg") no-repeat 0 0;
     }
 }
 
+/* Page and footer: the dark footer sits fixed behind the page and is revealed
+   when scrolling to the bottom. */
+
 .page-container {
-    margin-top: 0px;
     min-height: 100%;
     width: 100%;
     position: relative;
@@ -34,32 +132,16 @@ body {
     padding-bottom: 50px;
 }
 
-.logo-box {
-    margin-top: 15px;
-    display: block;
-    text-align: center;
-}
-
-.reference {
-    font-style: italic;
-    color: #777;
-    margin-top: 10px;
-}
-
 .page-footer {
-    vertical-align: baseline;
-    background: none repeat scroll 0 0 #111;
-    color: #FFF;
-    text-align: left;
+    background-color: #111;
+    color: #fff;
     width: 100%;
     height: 150px;
-    clear: both;
     position: absolute;
     z-index: -20;
 }
 
 .page-footer-content {
-    margin: 0 auto;
     position: fixed;
     left: 0;
     right: 0;
@@ -69,32 +151,31 @@ body {
 }
 
 .page-footer a {
-    color: #FFF;
+    color: #fff;
 }
 
 .footer-logo {
+    display: block;
     margin-top: 20px;
-    background: url("../images/logos/sager-signet-white.png") no-repeat scroll 0 0 transparent;
+    background: url("../images/logos/sager-signet-white.png") no-repeat 0 0;
     width: 64px;
     height: 64px;
 }
 
 .footer-logo:hover {
-    background: url("../images/logos/sager-signet-negativ.png") no-repeat scroll 0 0 transparent;
+    background-image: url("../images/logos/sager-signet-negativ.png");
 }
 
 .copyright {
     margin-top: 20px;
     text-align: center;
-    height: inherit;
-    vertical-align: text-bottom;
 }
 
 .contact-icon {
     margin: 0 2px;
 }
 
-[class^="button-icon-"], [class*=" buton-icon-"] {
+[class^="button-icon-"] {
     display: inline-block;
     width: 24px;
     height: 24px;
@@ -103,22 +184,8 @@ body {
     background: no-repeat 0 0;
 }
 
-.button-icon-kb {
-    background-image: url("../images/icons/icon_kb.png");
-}
-
-.button-icon-li {
-    background-image: url("../images/icons/icon_li.png");
-}
-
-.button-icon-tw {
-    background-image: url("../images/icons/icon_tw.png");
-}
-
-.button-icon-gh {
-    background-image: url("../images/icons/icon_gh.png");
-}
-
-.button-icon-em {
-    background-image: url("../images/icons/icon_em.png");
-}
+.button-icon-kb { background-image: url("../images/icons/icon_kb.png"); }
+.button-icon-li { background-image: url("../images/icons/icon_li.png"); }
+.button-icon-tw { background-image: url("../images/icons/icon_tw.png"); }
+.button-icon-gh { background-image: url("../images/icons/icon_gh.png"); }
+.button-icon-em { background-image: url("../images/icons/icon_em.png"); }
