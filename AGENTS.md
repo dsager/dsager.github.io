@@ -26,12 +26,13 @@ we had them in the 90s"). When making changes:
 | `legalnotice.html` | "About this Website": address, e-mail, disclaimer, acknowledgements (Glyphicons, Bootstrap). |
 | `css/bootstrap.min.css` | Vendored, customized Bootstrap 3.2.0 (grid and basics). Don't edit it. |
 | `css/main.css` | Site styles: photo, sticky dark footer, contact icons. This is the stylesheet the pages load. |
-| `css/main.min.css` | Old minified copy of `main.css`. No page references it, and it is out of sync. |
 | `images/` | Profile photo (`photo.jpg` 255px, `photo-small.jpg` 124px), footer logo, 24px contact icons, favicon. |
 | `talks/2015-monolith-vs-soa/` | Old conference talk: a remark.js slideshow (`index.html` loads `index.md` from a CDN script). The site doesn't link to it, but its URL is kept live. |
 | `CNAME` | Custom domain for GitHub Pages. Don't change it. |
 | `keybase.txt` | Signed Keybase ownership proof. Never edit it, or the proof breaks. |
 | `README.md` | Minimal readme with the site URL. |
+| `AGENTS.md` / `CLAUDE.md` | This file (`CLAUDE.md` is a symlink to it). |
+| `_config.yml` | Jekyll settings. Only lists files to exclude from the published site. |
 
 ## Conventions
 
@@ -55,11 +56,14 @@ we had them in the 90s"). When making changes:
 
 ## Hosting details
 
-- GitHub Pages runs Jekyll by default because there is no `_config.yml` or `.nojekyll`.
-  Files without YAML front matter are copied as-is. Don't add front matter to `.md` files
+- GitHub Pages builds the site with Jekyll. Files without YAML front matter are copied
+  as-is. Don't add front matter to `.md` files
   (for example the talk's `index.md`), because Jekyll would then turn them into HTML and
   break the slideshow.
-- Files and folders whose names start with `_` or `.` are not published.
+- Files and folders whose names start with `_` or `.` are not published, and neither are
+  symlinks. Anything else is public unless it is listed under `exclude` in
+  `_config.yml`. When you add a repo-only file (notes, design sources, tooling), add it
+  there too.
 - Pushing to `master` deploys the site. Commit or push only when asked.
 
 ## Previewing locally

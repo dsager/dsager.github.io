@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll) settings. The site is plain static HTML; this file only
+# keeps repository-only files from being published.
+exclude:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - talks/2015-monolith-vs-soa/sketches.bmpr
