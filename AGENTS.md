@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Daniel Sager's personal homepage at <http://daniel.sager1.de>, hosted with GitHub Pages
+Daniel Sager's personal homepage at <https://daniel.sager1.de>, hosted with GitHub Pages
 from the `master` branch. It works like a business card or CV that doesn't depend on
 LinkedIn or other platforms.
 
@@ -23,13 +23,13 @@ we had them in the 90s"). When making changes:
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Main page: intro, profile links, photo, "About me" bio. Most edits happen here. |
+| `index.html` | Main page: intro, photo, "About me" bio (ending with a LinkedIn link). Most edits happen here. |
 | `legalnotice.html` | "About this Website": address, e-mail, disclaimer, acknowledgements (Glyphicons). |
 | `css/main.css` | The only stylesheet: base typography, layout, photo, dark footer, contact icons. |
 | `images/` | Profile photo (`photo.jpg` 255px, `photo-small.jpg` 124px), footer logo, 24px contact icons, favicon. |
 | `talks/2015-monolith-vs-soa/` | Old conference talk: a remark.js slideshow (`index.html` loads `index.md` from a CDN script). The site doesn't link to it, but its URL is kept live. |
 | `CNAME` | Custom domain for GitHub Pages. Don't change it. |
-| `keybase.txt` | Signed Keybase ownership proof. Never edit it, or the proof breaks. |
+| `keybase.txt` | Signed Keybase ownership proof. Never edit it, or the proof breaks (it still says `http://`, which is fine). |
 | `README.md` | Minimal readme with the site URL. |
 | `AGENTS.md` / `CLAUDE.md` | This file (`CLAUDE.md` is a symlink to it). |
 | `_config.yml` | Jekyll settings. Only lists files to exclude from the published site. |
@@ -44,18 +44,20 @@ we had them in the 90s"). When making changes:
   full width by default; `.half` and `.quarter` apply from 768px, `.main` (2/3) and
   `.side` (1/3) from 992px. `.wide-only` hides an element below 768px, `.narrow-only`
   from 768px. Extend these few classes rather than adding a grid system.
-- **Photo and icons** are CSS background images on empty elements (`.photo`,
-  `.footer-logo`, `.button-icon-*`), not `<img src>`. The photo switches between the two
-  sizes at a 768px breakpoint in `main.css`.
+- **Photo** is an `<img>` with `alt` text. `srcset`/`sizes` pick `photo-small.jpg` (124px)
+  below 768px and `photo.jpg` (255px) otherwise; `main.css` sets the matching size.
+- **Footer logo and contact icons** are CSS background images on empty elements
+  (`.footer-logo`, `.button-icon-*`).
+- **Links:** internal links are relative (`./`, `legalnotice.html`), so the site works
+  on any host or path. External links and any reference to the site itself use `https://`.
 - **E-mail address** is written as HTML numeric character entities, both in the
   `mailto:` link and on the legal page, to deter scrapers. Keep any new or changed
   address in that form and never write it in plain text.
 - **Indentation:** 2 spaces in HTML, 4 spaces in CSS.
-- **Dates to update by hand:** the footer copyright year (`&copy; Daniel Sager 2024`)
-  in both pages, and the "Last updated" date in `legalnotice.html` when its content
-  changes.
-- **Profile links** appear in two places: the list in `index.html` and the footer icons
-  in both pages. Keep them consistent when you add or remove a profile.
+- **Date to update by hand:** the "Last updated" date in `legalnotice.html` when its
+  content changes. The footer copyright deliberately has no year, so it never goes stale.
+- **Profile links** live in the footer icons of both pages (keep them identical). The
+  only profile linked from the page body is LinkedIn, at the end of "About me".
 
 ## Hosting details
 

@@ -103,21 +103,17 @@ a:hover, a:focus {
 
 /* Photo */
 
-@media (min-width: 768px) {
-    .photo {
-        margin: 20px;
-        width: 255px;
-        height: 255px;
-        background: url("../images/photo.jpg") no-repeat 0 0;
-    }
+.photo {
+    margin: 20px;
+    width: 255px;
+    height: 255px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .photo {
         margin: 10px;
         width: 124px;
         height: 124px;
-        background: url("../images/photo-small.jpg") no-repeat 0 0;
     }
 }
 
