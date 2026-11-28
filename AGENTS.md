@@ -24,9 +24,9 @@ we had them in the 90s"). When making changes:
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Main page: intro, profile links, photo, "About me" bio. Most edits happen here. |
-| `legalnotice.html` | "About this Website": address, e-mail, disclaimer, acknowledgements (Glyphicons). |
-| `css/main.css` | The only stylesheet: base typography, layout, photo, dark footer, contact icons. |
-| `images/` | Profile photo (`photo.jpg` 255px, `photo-small.jpg` 124px), footer logo, 24px contact icons, favicon. |
+| `legalnotice.html` | "About this Website": address, e-mail, disclaimer, acknowledgements (Simple Icons). |
+| `css/main.css` | The only stylesheet: base typography, layout, photo, dark footer, contact icon sizing. |
+| `images/` | Profile photo (`photo.jpg` 255px, `photo-small.jpg` 124px), footer logo, favicon. |
 | `talks/2015-monolith-vs-soa/` | Old conference talk: a remark.js slideshow (`index.html` loads `index.md` from a CDN script). The site doesn't link to it, but its URL is kept live. |
 | `CNAME` | Custom domain for GitHub Pages. Don't change it. |
 | `keybase.txt` | Signed Keybase ownership proof. Never edit it, or the proof breaks. |
@@ -44,9 +44,14 @@ we had them in the 90s"). When making changes:
   full width by default; `.half` and `.quarter` apply from 768px, `.main` (2/3) and
   `.side` (1/3) from 992px. `.wide-only` hides an element below 768px, `.narrow-only`
   from 768px. Extend these few classes rather than adding a grid system.
-- **Photo and icons** are CSS background images on empty elements (`.photo`,
-  `.footer-logo`, `.button-icon-*`), not `<img src>`. The photo switches between the two
-  sizes at a 768px breakpoint in `main.css`.
+- **Photo and logo** are CSS background images on empty elements (`.photo`,
+  `.footer-logo`), not `<img src>`. The photo switches between the two sizes at a 768px
+  breakpoint in `main.css`.
+- **Contact icons** in the footer are inline SVGs (24x24 viewBox, `fill` from
+  `currentColor`, so they're white on the dark footer). Brand marks come from
+  [Simple Icons](https://simpleicons.org) (CC0), the envelope is hand-drawn. Each link
+  has a `title` and an `aria-label`, and the SVG is `aria-hidden`. Don't switch to an icon
+  font, sprite library or CDN.
 - **E-mail address** is written as HTML numeric character entities, both in the
   `mailto:` link and on the legal page, to deter scrapers. Keep any new or changed
   address in that form and never write it in plain text.

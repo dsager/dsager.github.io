@@ -175,17 +175,9 @@ a:hover, a:focus {
     margin: 0 2px;
 }
 
-[class^="button-icon-"] {
-    display: inline-block;
+.contact-icon svg {
     width: 24px;
     height: 24px;
-    line-height: 24px;
     vertical-align: text-top;
-    background: no-repeat 0 0;
+    fill: currentColor;
 }
-
-.button-icon-kb { background-image: url("../images/icons/icon_kb.png"); }
-.button-icon-li { background-image: url("../images/icons/icon_li.png"); }
-.button-icon-tw { background-image: url("../images/icons/icon_tw.png"); }
-.button-icon-gh { background-image: url("../images/icons/icon_gh.png"); }
-.button-icon-em { background-image: url("../images/icons/icon_em.png"); }
