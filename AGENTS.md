@@ -24,9 +24,9 @@ we had them in the 90s"). When making changes:
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Main page: intro, photo, "About me" bio (ending with a LinkedIn link). Most edits happen here. |
-| `legalnotice.html` | "About this Website": address, e-mail, disclaimer, acknowledgements (Glyphicons). |
-| `css/main.css` | The only stylesheet: base typography, layout, photo, dark footer, contact icons. |
-| `images/` | Profile photo (`photo.jpg` 255px, `photo-small.jpg` 124px), footer logo, 24px contact icons, favicon. |
+| `legalnotice.html` | "About this Website": address, e-mail, disclaimer, acknowledgements (Simple Icons). |
+| `css/main.css` | The only stylesheet: base typography, layout, photo, dark footer, contact icon sizing. |
+| `images/` | Profile photo (`photo.jpg` 255px, `photo-small.jpg` 124px), footer logo, favicon. |
 | `talks/2015-monolith-vs-soa/` | Old conference talk: a remark.js slideshow (`index.html` loads `index.md` from a CDN script). The site doesn't link to it, but its URL is kept live. |
 | `CNAME` | Custom domain for GitHub Pages. Don't change it. |
 | `keybase.txt` | Signed Keybase ownership proof. Never edit it, or the proof breaks (it still says `http://`, which is fine). |
@@ -46,8 +46,12 @@ we had them in the 90s"). When making changes:
   from 768px. Extend these few classes rather than adding a grid system.
 - **Photo** is an `<img>` with `alt` text. `srcset`/`sizes` pick `photo-small.jpg` (124px)
   below 768px and `photo.jpg` (255px) otherwise; `main.css` sets the matching size.
-- **Footer logo and contact icons** are CSS background images on empty elements
-  (`.footer-logo`, `.button-icon-*`).
+- **Footer logo** is a CSS background image on an empty link (`.footer-logo`).
+- **Contact icons** in the footer are inline SVGs (24x24 viewBox, `fill` from
+  `currentColor`, so they're white on the dark footer). Brand marks come from
+  [Simple Icons](https://simpleicons.org) (CC0), the envelope is hand-drawn. Each link
+  has a `title` and an `aria-label`, and the SVG is `aria-hidden`. Don't switch to an icon
+  font, sprite library or CDN.
 - **Links:** internal links are relative (`./`, `legalnotice.html`), so the site works
   on any host or path. External links and any reference to the site itself use `https://`.
 - **E-mail address** is written as HTML numeric character entities, both in the
